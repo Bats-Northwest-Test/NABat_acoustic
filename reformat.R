@@ -18,10 +18,10 @@ library(lubridate)
 setwd("/home/kaelyn/Desktop/Bats_NW/NABat_acoustic")
 
 # Year the survey was performed
-year <- "2026"
+year <- "2025"
 
 # ID of the grid the survey was performed in
-grid_id <- "13761"
+grid_id <- "113851"
 
 # Species list used for both automatic and manual species identification
 spec_list <- "PUGET_SOUND_MOBILE_SONOBAT_PACNW-JEFFERSON_WEST_WA[20250526]"
@@ -132,7 +132,7 @@ create_nabat_data <- function(sonobat_df, spec_list) {
     # Some columns are filled with user-defined values
         # Name of Species List for Auto Id, Name of Species List for Manual Id 
     # Some columns are purposely left as NA
-        # | GRTS Cell Id, Microphone Serial Number
+        # | GRTS Cell Id, Microphone Serial Number, Latitude, Longitude
     nbdf <- sonobat_df %>%
         rowwise() %>%
         mutate(`| GRTS Cell Id` = NA,
